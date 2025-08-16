@@ -1,6 +1,11 @@
 # Cryptify - iOS Encryption App
 # Cryptify - Ứng dụng Mã hóa iOS
 
+<div align="center">
+  <img src="assets/app-overview.png" alt="Cryptify App Overview" width="800"/>
+  <p><em>Modern iOS encryption app with beautiful glassmorphism UI</em></p>
+</div>
+
 [English](#english) | [Tiếng Việt](#tiếng-việt)
 
 ---
@@ -13,6 +18,11 @@ Cryptify is a modern, offline iOS application for encrypting and decrypting text
 ### ✨ **Key Features**
 
 #### **🔐 Text Encryption**
+<div align="center">
+  <img src="assets/text-crypto.png" alt="Text Crypto Interface" width="400"/>
+  <p><em>Modern text encryption interface with glassmorphism design</em></p>
+</div>
+
 - Hashcode-based key generation for secure encryption
 - AES-256 encryption with random IV generation
 - Base64 encoded output for easy sharing
@@ -20,6 +30,11 @@ Cryptify is a modern, offline iOS application for encrypting and decrypting text
 - Modern, animated UI with glassmorphism effects
 
 #### **📁 File Encryption**
+<div align="center">
+  <img src="assets/file-crypto.png" alt="File Crypto Interface" width="400"/>
+  <p><em>File encryption interface with modern gradient buttons</em></p>
+</div>
+
 - Support for all file types (documents, images, videos, archives)
 - Encrypted files get `.nael` extension
 - Files are saved in the same directory as the original
@@ -32,6 +47,11 @@ Cryptify is a modern, offline iOS application for encrypting and decrypting text
 - Culturally appropriate UI elements
 
 #### **🎨 Modern UI/UX**
+<div align="center">
+  <img src="assets/about-tab.png" alt="About Tab Interface" width="400"/>
+  <p><em>About tab showcasing modern card design and information layout</em></p>
+</div>
+
 - Beautiful splash screen with app logo
 - Custom animated tab bar
 - Glassmorphism design elements
@@ -58,7 +78,7 @@ Cryptify is a modern, offline iOS application for encrypting and decrypting text
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/yourusername/cryptify.git
+   git clone https://github.com/itnams/cryptify.git
    cd cryptify
    ```
 
@@ -150,7 +170,7 @@ Cryptify là ứng dụng iOS hiện đại, hoạt động offline để mã h�
 
 1. **Clone repository**
    ```bash
-   git clone https://github.com/yourusername/cryptify.git
+   git clone https://github.com/itnams/cryptify.git
    cd cryptify
    ```
 
@@ -242,11 +262,10 @@ Dự án này được cấp phép theo MIT License - xem file [LICENSE](LICENSE
 ## 🔗 **Links / Liên kết**
 
 - **Website**: [naelnguyen.dev](https://naelnguyen.dev)
-- **GitHub**: [github.com/yourusername/cryptify](https://github.com/yourusername/cryptify)
-- **Issues**: [GitHub Issues](https://github.com/yourusername/cryptify/issues)
+- **GitHub**: [github.com/itnams/cryptify](https://github.com/itnams/cryptify)
+- **Issues**: [GitHub Issues](https://github.com/itnams/cryptify/issues)
 
 ---
 
 *Made with ❤️ using SwiftUI*
 *Được tạo với ❤️ bằng SwiftUI*
-# cryptify
