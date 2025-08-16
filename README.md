@@ -231,13 +231,11 @@ Cryptify là ứng dụng iOS hiện đại, hoạt động offline để mã h�
 1. Enter your hashcode
 2. Select file to encrypt
 3. Tap "Encrypt File"
-4. Encrypted file saved with `.nael` extension
 
 **Tiếng Việt:**
 1. Nhập hashcode của bạn
 2. Chọn file cần mã hóa
 3. Nhấn "Mã Hóa File"
-4. File đã mã hóa được lưu với đuôi `.nael`
 
 ---
 
