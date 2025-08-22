@@ -7,26 +7,26 @@
 	objects = {
 
 /* Begin PBXFileReference section */
-		D861CA962E50FE8C003F6CDE /* cryptify.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = cryptify.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D861CA962E50FE8C003F6CDE /* FileLockSecure.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FileLockSecure.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		D8E014652E57D586007C29D7 /* Exceptions for "cryptify" folder in "cryptify" target */ = {
+		D8E014652E57D586007C29D7 /* Exceptions for "FileLockSecure" folder in "FileLockSecure" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
 			);
-			target = D861CA952E50FE8C003F6CDE /* cryptify */;
+			target = D861CA952E50FE8C003F6CDE /* FileLockSecure */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		D861CA982E50FE8C003F6CDE /* cryptify */ = {
+		D861CA982E50FE8C003F6CDE /* FileLockSecure */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				D8E014652E57D586007C29D7 /* Exceptions for "cryptify" folder in "cryptify" target */,
+				D8E014652E57D586007C29D7 /* Exceptions for "FileLockSecure" folder in "FileLockSecure" target */,
 			);
-			path = cryptify;
+			path = FileLockSecure;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -45,7 +45,7 @@
 		D861CA8D2E50FE8C003F6CDE = {
 			isa = PBXGroup;
 			children = (
-				D861CA982E50FE8C003F6CDE /* cryptify */,
+				D861CA982E50FE8C003F6CDE /* FileLockSecure */,
 				D861CA972E50FE8C003F6CDE /* Products */,
 			);
 			sourceTree = "<group>";
@@ -53,7 +53,7 @@
 		D861CA972E50FE8C003F6CDE /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				D861CA962E50FE8C003F6CDE /* cryptify.app */,
+				D861CA962E50FE8C003F6CDE /* FileLockSecure.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -61,9 +61,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		D861CA952E50FE8C003F6CDE /* cryptify */ = {
+		D861CA952E50FE8C003F6CDE /* FileLockSecure */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = D861CAA22E50FE8F003F6CDE /* Build configuration list for PBXNativeTarget "cryptify" */;
+			buildConfigurationList = D861CAA22E50FE8F003F6CDE /* Build configuration list for PBXNativeTarget "FileLockSecure" */;
 			buildPhases = (
 				D861CA922E50FE8C003F6CDE /* Sources */,
 				D861CA932E50FE8C003F6CDE /* Frameworks */,
@@ -74,13 +74,13 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				D861CA982E50FE8C003F6CDE /* cryptify */,
+				D861CA982E50FE8C003F6CDE /* FileLockSecure */,
 			);
-			name = cryptify;
+			name = FileLockSecure;
 			packageProductDependencies = (
 			);
-			productName = cryptify;
-			productReference = D861CA962E50FE8C003F6CDE /* cryptify.app */;
+			productName = FileLockSecure;
+			productReference = D861CA962E50FE8C003F6CDE /* FileLockSecure.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -98,7 +98,7 @@
 					};
 				};
 			};
-			buildConfigurationList = D861CA912E50FE8C003F6CDE /* Build configuration list for PBXProject "cryptify" */;
+			buildConfigurationList = D861CA912E50FE8C003F6CDE /* Build configuration list for PBXProject "FileLockSecure" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -112,7 +112,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				D861CA952E50FE8C003F6CDE /* cryptify */,
+				D861CA952E50FE8C003F6CDE /* FileLockSecure */,
 			);
 		};
 /* End PBXProject section */
@@ -262,7 +262,7 @@
 				DEVELOPMENT_TEAM = FUM2R2D6FT;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = cryptify/Info.plist;
+				INFOPLIST_FILE = FileLockSecure/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.5;
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
@@ -290,7 +290,7 @@
 				DEVELOPMENT_TEAM = FUM2R2D6FT;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = cryptify/Info.plist;
+				INFOPLIST_FILE = FileLockSecure/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.5;
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
@@ -311,7 +311,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		D861CA912E50FE8C003F6CDE /* Build configuration list for PBXProject "cryptify" */ = {
+		D861CA912E50FE8C003F6CDE /* Build configuration list for PBXProject "FileLockSecure" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				D861CAA02E50FE8F003F6CDE /* Debug */,
@@ -320,7 +320,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		D861CAA22E50FE8F003F6CDE /* Build configuration list for PBXNativeTarget "cryptify" */ = {
+		D861CAA22E50FE8F003F6CDE /* Build configuration list for PBXNativeTarget "FileLockSecure" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				D861CAA32E50FE8F003F6CDE /* Debug */,
