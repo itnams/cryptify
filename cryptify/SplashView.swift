@@ -14,19 +14,6 @@ struct SplashView: View {
     var body: some View {
         ZStack {
             // Background gradient
-            LinearGradient(
-                colors: [
-                    Color.blue.opacity(0.8),
-                    Color.purple.opacity(0.6),
-                    Color.blue.opacity(0.4)
-                ],
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
-            .ignoresSafeArea()
-            .rotationEffect(.degrees(gradientRotation))
-            .animation(.linear(duration: 20).repeatForever(autoreverses: false), value: gradientRotation)
-            
             // Animated background circles
             ForEach(0..<6) { index in
                 Circle()
@@ -89,11 +76,11 @@ struct SplashView: View {
                     .opacity(logoOpacity)
                     
                     // App Name
-                    Text("CRYPTIFY")
+                    Text("FileLock Secure")
                         .font(.system(size: 36, weight: .black, design: .rounded))
                         .foregroundStyle(
                             LinearGradient(
-                                colors: [.white, .blue.opacity(0.9)],
+                                colors: [.white, .blue],
                                 startPoint: .top,
                                 endPoint: .bottom
                             )
@@ -105,7 +92,7 @@ struct SplashView: View {
                     Text("Secure Encryption & Decryption")
                         .font(.title3)
                         .fontWeight(.medium)
-                        .foregroundColor(.white.opacity(0.9))
+                        .foregroundColor(.white)
                         .opacity(textOpacity)
                         .offset(y: textOffset)
                 }
@@ -118,12 +105,12 @@ struct SplashView: View {
                     HStack(spacing: 12) {
                         Image(systemName: "person.circle.fill")
                             .font(.title2)
-                            .foregroundColor(.white.opacity(0.9))
+                            .foregroundColor(.blue)
                         
                         Text("Nael Nguyen")
                             .font(.title2)
                             .fontWeight(.bold)
-                            .foregroundColor(.white)
+                            .foregroundColor(.blue)
                     }
                     .opacity(textOpacity)
                     .offset(y: textOffset)
@@ -132,12 +119,12 @@ struct SplashView: View {
                     HStack(spacing: 12) {
                         Image(systemName: "globe")
                             .font(.title2)
-                            .foregroundColor(.white.opacity(0.9))
+                            .foregroundColor(.green)
                         
                         Text("naelnguyen.dev")
                             .font(.title2)
                             .fontWeight(.semibold)
-                            .foregroundColor(.white.opacity(0.9))
+                            .foregroundColor(.blue)
                     }
                     .opacity(textOpacity)
                     .offset(y: textOffset)
@@ -147,16 +134,16 @@ struct SplashView: View {
                         Text("Version \(appVersion)")
                             .font(.caption)
                             .fontWeight(.medium)
-                            .foregroundColor(.white.opacity(0.7))
+                            .foregroundColor(.blue)
                         
                         Text("•")
                             .font(.caption)
-                            .foregroundColor(.white.opacity(0.5))
+                            .foregroundColor(.white.opacity(0.7))
                         
                         Text("Build \(buildNumber)")
                             .font(.caption)
                             .fontWeight(.medium)
-                            .foregroundColor(.white.opacity(0.7))
+                            .foregroundColor(.green)
                     }
                     .opacity(textOpacity)
                     .offset(y: textOffset)
@@ -168,7 +155,7 @@ struct SplashView: View {
                 HStack(spacing: 8) {
                     ForEach(0..<3) { index in
                         Circle()
-                            .fill(Color.white)
+                            .fill(Color.blue)
                             .frame(width: 8, height: 8)
                             .scaleEffect(1.0)
                             .animation(

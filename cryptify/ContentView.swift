@@ -1,6 +1,6 @@
 //
 //  ContentView.swift
-//  cryptify
+//  FileLock Secure
 //
 //  Created by Nam Nguyễn on 17/8/25.
 //

@@ -60,7 +60,7 @@ struct AboutView: View {
                         .animation(.easeInOut(duration: 2.0).repeatForever(autoreverses: true), value: UUID())
                         
                         // App Name
-                        Text("CRYPTIFY")
+                        Text("FileLock Secure")
                             .font(.system(size: 36, weight: .black, design: .rounded))
                             .foregroundStyle(
                                 LinearGradient(
@@ -111,6 +111,60 @@ struct AboutView: View {
                                 }
                             }
                         )
+                    }
+                    
+                    // Language Selection Section
+                    VStack(spacing: 20) {
+                        Text("Language / Ngôn Ngữ")
+                            .font(.title2)
+                            .fontWeight(.bold)
+                            .foregroundColor(.primary)
+                        
+                        HStack(spacing: 16) {
+                            // Vietnamese Button
+                            Button(action: {
+                                LocalizationManager.shared.setLanguage(.vietnamese)
+                            }) {
+                                HStack(spacing: 8) {
+                                    Text("🇻🇳")
+                                        .font(.title2)
+                                    
+                                    Text("Tiếng Việt")
+                                        .font(.headline)
+                                        .fontWeight(.semibold)
+                                }
+                                .frame(maxWidth: .infinity)
+                                .padding(.vertical, 16)
+                                .background(
+                                    RoundedRectangle(cornerRadius: 16)
+                                        .fill(LocalizationManager.shared.currentLanguage == .vietnamese ? Color.blue : Color(.systemGray5))
+                                )
+                                .foregroundColor(LocalizationManager.shared.currentLanguage == .vietnamese ? .white : .primary)
+                            }
+                            .buttonStyle(PlainButtonStyle())
+                            
+                            // English Button
+                            Button(action: {
+                                LocalizationManager.shared.setLanguage(.english)
+                            }) {
+                                HStack(spacing: 8) {
+                                    Text("🇺🇸")
+                                        .font(.title2)
+                                    
+                                    Text("English")
+                                        .font(.headline)
+                                        .fontWeight(.semibold)
+                                }
+                                .frame(maxWidth: .infinity)
+                                .padding(.vertical, 16)
+                                .background(
+                                    RoundedRectangle(cornerRadius: 16)
+                                        .fill(LocalizationManager.shared.currentLanguage == .english ? Color.blue : Color(.systemGray5))
+                                )
+                                .foregroundColor(LocalizationManager.shared.currentLanguage == .english ? .white : .primary)
+                            }
+                            .buttonStyle(PlainButtonStyle())
+                        }
                     }
                     
                     // Features Section

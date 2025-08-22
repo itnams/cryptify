@@ -1,6 +1,6 @@
 //
-//  cryptifyApp.swift
-//  cryptify
+//  FileLock SecureApp.swift
+//  FileLock Secure
 //
 //  Created by Nam Nguyễn on 17/8/25.
 //
@@ -8,7 +8,7 @@
 import SwiftUI
 
 @main
-struct cryptifyApp: App {
+struct FileLockSecureApp: App {
     @State private var showSplash = true
     @State private var showLanguageSelection = false
     @AppStorage("hasSelectedLanguage") private var hasSelectedLanguage = false

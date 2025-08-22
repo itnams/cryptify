@@ -60,7 +60,7 @@ struct TextCryptoView: View {
                         
                         // App Title với modern typography
                         VStack(spacing: 8) {
-                            Text("CRYPTIFY")
+                            Text("FileLock Secure")
                                 .font(.system(size: 28, weight: .black, design: .rounded))
                                 .foregroundStyle(
                                     LinearGradient(

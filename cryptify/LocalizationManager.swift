@@ -23,9 +23,9 @@ class LocalizationManager: ObservableObject {
     var appName: String {
         switch currentLanguage {
         case .english:
-            return "CRYPTIFY"
+            return "FileLock Secure"
         case .vietnamese:
-            return "CRYPTIFY"
+            return "FileLock Secure"
         }
     }
     

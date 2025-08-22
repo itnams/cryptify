@@ -1,5 +1,8 @@
 import SwiftUI
 import UniformTypeIdentifiers
+import PhotosUI
+import Photos
+import UIKit
 
 
 
@@ -16,6 +19,32 @@ struct FileCryptoView: View {
     @State private var successMessage = ""
     @State private var showDecryptionErrorAlert = false
     @State private var decryptionErrorMessage = ""
+    @State private var showFileSelectionOptions = false
+    @State private var showEncryptedFileSelectionOptions = false
+    @State private var showPhotosPicker = false
+    @State private var selectedPhotos: [PhotosPickerItem] = []
+    @State private var showShareSheet = false
+    @State private var fileToShare: URL?
+    
+    // MARK: - Permission Requests
+    private func requestPhotoLibraryPermission() {
+        PHPhotoLibrary.requestAuthorization { status in
+            DispatchQueue.main.async {
+                switch status {
+                case .authorized, .limited:
+                    showPhotosPicker = true
+                case .denied, .restricted:
+                    print("Photo library access denied")
+                case .notDetermined:
+                    break
+                @unknown default:
+                    break
+                }
+            }
+        }
+    }
+    
+
     
     var body: some View {
         NavigationView {
@@ -32,16 +61,41 @@ struct FileCryptoView: View {
             }
             .navigationBarHidden(true)
             .sheet(isPresented: $showFilePicker) {
-                FilePicker(selectedURL: $selectedFile)
+                DocumentPicker(selectedURL: $selectedFile)
             }
             .sheet(isPresented: $showEncryptedFilePicker) {
-                FilePicker(selectedURL: $selectedEncryptedFile)
+                DocumentPicker(selectedURL: $selectedEncryptedFile)
             }
-            .alert(LocalizationManager.shared.success, isPresented: $showSuccessAlert) {
-                Button("OK") { }
-            } message: {
-                Text(successMessage)
+            .photosPicker(isPresented: $showPhotosPicker, selection: $selectedPhotos, maxSelectionCount: 1, matching: .any(of: [.images, .videos]))
+            .sheet(isPresented: $showShareSheet) {
+                if let fileToShare = fileToShare {
+                    ShareSheet(activityItems: [fileToShare])
+                }
             }
+            .onChange(of: selectedPhotos) { newValue in
+                Task {
+                    if let item = newValue.first {
+                        if let data = try? await item.loadTransferable(type: Data.self) {
+                            // Tạo file tạm từ data
+                            let documentsPath = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+                            let fileName = "photo_\(Date().timeIntervalSince1970).jpg"
+                            let fileURL = documentsPath.appendingPathComponent(fileName)
+                            
+                            do {
+                                try data.write(to: fileURL)
+                                selectedFile = fileURL
+                            } catch {
+                                print("Error saving photo: \(error)")
+                            }
+                        }
+                    }
+                }
+            }
+//            .alert(LocalizationManager.shared.success, isPresented: $showSuccessAlert) {
+//                Button("OK") { }
+//            } message: {
+//                Text(successMessage)
+//            }
             .alert(LocalizationManager.shared.error, isPresented: .constant(cryptoManager.errorMessage != nil)) {
                 Button("OK") {
                     cryptoManager.clearError()
@@ -107,7 +161,7 @@ struct FileCryptoView: View {
             
             // App Title với modern typography
             VStack(spacing: 8) {
-                Text("CRYPTIFY")
+                Text("FileLock Secure")
                     .font(.system(size: 28, weight: .black, design: .rounded))
                     .foregroundStyle(
                         LinearGradient(
@@ -271,7 +325,7 @@ struct FileCryptoView: View {
     }
     
     private var selectFileButton: some View {
-        Button(action: { showFilePicker = true }) {
+        Button(action: { showFileSelectionOptions = true }) {
             HStack(spacing: 12) {
                 Image(systemName: "plus.circle.fill")
                     .font(.title3)
@@ -296,6 +350,17 @@ struct FileCryptoView: View {
             .shadow(color: .blue.opacity(0.3), radius: 10, x: 0, y: 5)
         }
         .buttonStyle(PlainButtonStyle())
+        .confirmationDialog("Chọn file", isPresented: $showFileSelectionOptions, titleVisibility: .visible) {
+            Button("Photos and Videos") {
+                requestPhotoLibraryPermission()
+            }
+            
+            Button("Browse") {
+                showFilePicker = true
+            }
+            
+            Button("Cancel", role: .cancel) { }
+        }
     }
     
     private var encryptButton: some View {
@@ -407,7 +472,7 @@ struct FileCryptoView: View {
     }
     
     private var selectEncryptedFileButton: some View {
-        Button(action: { showEncryptedFilePicker = true }) {
+        Button(action: { showEncryptedFileSelectionOptions = true }) {
             HStack(spacing: 12) {
                 Image(systemName: "plus.circle.fill")
                     .font(.title3)
@@ -432,6 +497,17 @@ struct FileCryptoView: View {
             .shadow(color: .purple.opacity(0.3), radius: 10, x: 0, y: 5)
         }
         .buttonStyle(PlainButtonStyle())
+        .confirmationDialog("Chọn file đã mã hóa", isPresented: $showEncryptedFileSelectionOptions, titleVisibility: .visible) {
+            Button("Photos and Videos") {
+                requestPhotoLibraryPermission()
+            }
+            
+            Button("Browse") {
+                showEncryptedFilePicker = true
+            }
+            
+            Button("Cancel", role: .cancel) { }
+        }
     }
     
     private var decryptButton: some View {
@@ -524,10 +600,9 @@ struct FileCryptoView: View {
         
         isEncrypting = true
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
-            if let encryptedFileURL = cryptoManager.encryptFile(fileURL, with: hashcode) {
-                let directoryName = encryptedFileURL.deletingLastPathComponent().lastPathComponent
-                successMessage = "\(LocalizationManager.shared.encryptionSuccess)\n\(directoryName)/\(encryptedFileURL.lastPathComponent)"
-                showSuccessAlert = true
+                            if let encryptedFileURL = cryptoManager.encryptFile(fileURL, with: hashcode) {
+                    self.fileToShare = encryptedFileURL
+                    showShareSheet = true
                 selectedFile = nil
             }
             isEncrypting = false
@@ -542,11 +617,17 @@ struct FileCryptoView: View {
             if let decryptedFileURL = cryptoManager.decryptFile(fileURL, with: hashcode) {
                 let directoryName = decryptedFileURL.deletingLastPathComponent().lastPathComponent
                 successMessage = "\(LocalizationManager.shared.decryptionSuccess)\n\(directoryName)/\(decryptedFileURL.lastPathComponent)"
-                showSuccessAlert = true
+                
+                // Set decrypted file URL để hiện popup share
+                fileToShare = decryptedFileURL
+                
+                // Hiện popup share thay vì success alert
+                showShareSheet = true
+                
                 selectedEncryptedFile = nil
             } else {
                 // Hiển thị popup lỗi giải mã file
-                                     decryptionErrorMessage = LocalizationManager.shared.fileDecryptionError
+                decryptionErrorMessage = LocalizationManager.shared.fileDecryptionError
                 showDecryptionErrorAlert = true
             }
             isDecrypting = false
@@ -561,7 +642,7 @@ struct FileCryptoView: View {
         let testFileURL = documentsPath.appendingPathComponent(testFileName)
         
         // Tạo nội dung test
-        let testContent = "Đây là file test để mã hóa\nNgày tạo: \(Date())\nNội dung: Hello Cryptify!"
+        let testContent = "Đây là file test để mã hóa\nNgày tạo: \(Date())\nNội dung: Hello FileLock Secure!"
         
         do {
             try testContent.write(to: testFileURL, atomically: true, encoding: .utf8)
@@ -633,6 +714,17 @@ struct FilePicker: UIViewControllerRepresentable {
             parent.selectedURL = url
         }
     }
+}
+
+struct ShareSheet: UIViewControllerRepresentable {
+    let activityItems: [Any]
+    
+    func makeUIViewController(context: Context) -> UIActivityViewController {
+        let controller = UIActivityViewController(activityItems: activityItems, applicationActivities: nil)
+        return controller
+    }
+    
+    func updateUIViewController(_ uiViewController: UIActivityViewController, context: Context) {}
 }
 
 #Preview {

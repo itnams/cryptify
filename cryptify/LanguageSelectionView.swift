@@ -89,7 +89,7 @@ struct LanguageSelectionView: View {
                     .opacity(logoOpacity)
                     
                     // App Name
-                    Text("CRYPTIFY")
+                    Text("FileLock Secure")
                         .font(.system(size: 36, weight: .black, design: .rounded))
                         .foregroundStyle(
                             LinearGradient(

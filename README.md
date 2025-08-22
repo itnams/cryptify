@@ -1,8 +1,8 @@
-# Cryptify - iOS Encryption App
-# Cryptify - Ứng dụng Mã hóa iOS
+# FileLock Secure - iOS Encryption App
+# FileLock Secure - Ứng dụng Mã hóa iOS
 
 <div align="center">
-  <img src="assets/app-overview.png" alt="Cryptify App Overview" width="800"/>
+  <img src="assets/app-overview.png" alt="FileLock Secure App Overview" width="800"/>
   <p><em>Modern iOS encryption app with beautiful glassmorphism UI</em></p>
 </div>
 
@@ -12,8 +12,8 @@
 
 ## 🇺🇸 English
 
-### 🔐 **About Cryptify**
-Cryptify is a modern, offline iOS application for encrypting and decrypting text and files using hashcode-based encryption. Built with SwiftUI, it features a beautiful, animated interface with full localization support.
+### 🔐 **About FileLock Secure**
+FileLock Secure is a modern, offline iOS application for encrypting and decrypting text and files using hashcode-based encryption. Built with SwiftUI, it features a beautiful, animated interface with full localization support.
 
 ### ✨ **Key Features**
 
@@ -78,12 +78,12 @@ Cryptify is a modern, offline iOS application for encrypting and decrypting text
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/itnams/cryptify.git
-   cd cryptify
+   git clone https://github.com/itnams/FileLock Secure.git
+   cd FileLock Secure
    ```
 
 2. **Open in Xcode**
-   - Open `cryptify.xcodeproj`
+   - Open `FileLock Secure.xcodeproj`
    - Select your target device or simulator
    - Build and run (⌘+R)
 
@@ -119,8 +119,8 @@ Cryptify is a modern, offline iOS application for encrypting and decrypting text
 
 ## 🇻🇳 Tiếng Việt
 
-### 🔐 **Giới thiệu Cryptify**
-Cryptify là ứng dụng iOS hiện đại, hoạt động offline để mã hóa và giải mã text và file sử dụng mã hóa dựa trên hashcode. Được xây dựng bằng SwiftUI, ứng dụng có giao diện đẹp mắt, hoạt ảnh với hỗ trợ đa ngôn ngữ đầy đủ.
+### 🔐 **Giới thiệu FileLock Secure**
+FileLock Secure là ứng dụng iOS hiện đại, hoạt động offline để mã hóa và giải mã text và file sử dụng mã hóa dựa trên hashcode. Được xây dựng bằng SwiftUI, ứng dụng có giao diện đẹp mắt, hoạt ảnh với hỗ trợ đa ngôn ngữ đầy đủ.
 
 ### ✨ **Tính năng chính**
 
@@ -170,12 +170,12 @@ Cryptify là ứng dụng iOS hiện đại, hoạt động offline để mã h�
 
 1. **Clone repository**
    ```bash
-   git clone https://github.com/itnams/cryptify.git
-   cd cryptify
+   git clone https://github.com/itnams/FileLock Secure.git
+   cd FileLock Secure
    ```
 
 2. **Mở trong Xcode**
-   - Mở `cryptify.xcodeproj`
+   - Mở `FileLock Secure.xcodeproj`
    - Chọn thiết bị đích hoặc simulator
    - Build và chạy (⌘+R)
 
@@ -260,8 +260,8 @@ Dự án này được cấp phép theo MIT License - xem file [LICENSE](LICENSE
 ## 🔗 **Links / Liên kết**
 
 - **Website**: [naelnguyen.dev](https://naelnguyen.dev)
-- **GitHub**: [github.com/itnams/cryptify](https://github.com/itnams/cryptify)
-- **Issues**: [GitHub Issues](https://github.com/itnams/cryptify/issues)
+- **GitHub**: [github.com/itnams/FileLock Secure](https://github.com/itnams/FileLock Secure)
+- **Issues**: [GitHub Issues](https://github.com/itnams/FileLock Secure/issues)
 
 ---
 
